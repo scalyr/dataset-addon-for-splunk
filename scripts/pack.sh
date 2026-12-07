@@ -59,7 +59,11 @@ echo "Validate package - ${input}" && \
 slim validate "${input}" && \
 splunk-appinspect inspect "${input}" --included-tags splunk_appinspect && \
 echo "Generate package - ${version}" && \
-ucc-gen --source "${input}" --ta-version "${version}" && \
+ucc-gen build --source "${input}" --ta-version "${version}" --pip-version 23.2.1 && \
+echo "Declaring python.required in generated restmap.conf" && \
+sed -i.bak -E 's/^(python\.version[[:space:]]*=[[:space:]]*python3)[[:space:]]*$/\1\npython.required = 3.13/' "${output}/${input}/default/restmap.conf" && rm -f "${output}/${input}/default/restmap.conf.bak" && \
+echo "Removing platform-specific binaries (charset_normalizer falls back to pure python)" && \
+find "${output}/${input}/lib" -name "*.so" -delete && \
 jq '.' globalConfig.json > globalConfig.new.json && \
 mv globalConfig.new.json globalConfig.json && \
 echo "Updating typing_extensions.py, socks.py and sockshandler.py in lib of output"
