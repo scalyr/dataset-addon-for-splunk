@@ -1,0 +1,46 @@
+name: Build package
+# Builds the add-on package from every commit on main and stores it as a workflow artifact, so the
+# latest build can be downloaded without waiting for a release. Does not touch the release/ folder.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          make dev-install-dependencies-pack
+          make dev-install-dependencies-for-development
+
+      # Same as `make ci-validate`: the package lands in output/release.
+      - name: Build package
+        run: make ci-validate
+
+      - name: Store package
+        uses: actions/upload-artifact@v4
+        with:
+          name: TA_dataset-${{ github.sha }}
+          path: output/release/TA_dataset-*.tar.gz
+          if-no-files-found: error
+          retention-days: 90

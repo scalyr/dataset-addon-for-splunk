@@ -193,6 +193,10 @@ We are using Playwright - https://playwright.dev/
 
 # Release
 
+Every commit on `main` is also built by the `Build package` workflow (`build-main.yaml`, also runnable manually
+from the Actions tab). Download the package from the `TA_dataset-<commit sha>` artifact of the run (kept 90 days),
+without waiting for a release.
+
 When code is merged, new tag is created and content of the [release](release)
 folder is updated with the tarball containing the latest version. You can release
 new version by following these instructions:
