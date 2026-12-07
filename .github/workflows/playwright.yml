@@ -24,6 +24,16 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    # fail in seconds, not after the build and the Splunk start, when secrets are missing
+    - name: Check e2e secrets are available
+      env:
+        SPLUNK_USER: ${{ secrets.SPLUNK_USER }}
+        SPLUNK_PASSWORD: ${{ secrets.SPLUNK_PASSWORD }}
+        DATASET_URL: ${{ secrets.DATASET_URL }}
+        DATASET_LOG_ACCESS_READ: ${{ secrets.DATASET_LOG_ACCESS_READ }}
+        DATASET_LOG_ACCESS_WRITE: ${{ secrets.DATASET_LOG_ACCESS_WRITE }}
+      run: scripts/check-e2e-secrets.sh
+
     # install python stuff
     - name: Setup python
       uses: actions/setup-python@v5
