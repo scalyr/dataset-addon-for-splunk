@@ -18,7 +18,7 @@ concurrency:
 jobs:
   test:
     timeout-minutes: 30
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     # fow now, skip it
     # if: false
     steps:
@@ -28,7 +28,7 @@ jobs:
     - name: Setup python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.8'
+        python-version: '3.15'
         cache: 'pip'
     - name: Install Python dependencies
       run: |
