@@ -139,6 +139,38 @@ use `make docker-splunk-kill`.
 #### Where are errors:
 
 * `search_messages.log` - error message that is shown in the UI, no stack trace :/
+
+# Running CI checks locally
+
+One command runs the same checks as the GitHub Actions workflows in `.github/workflows/`.
+Activate the Python 3.13 virtual environment first (see [Prerequisites](#prerequisites)).
+
+| Command            | What it runs                                                              | Workflow                  | Needs               |
+|--------------------|---------------------------------------------------------------------------|---------------------------|---------------------|
+| `make ci-install`  | installs all Python dependencies (pack, lib, development)                 | -                         | -                   |
+| `make ci`          | `ci-lint` + `ci-unittest` + `ci-validate`                                 | all except e2e            | -                   |
+| `make ci-lint`     | `pre-commit run -a` (black, flake8, isort, mypy, ...)                     | `check-code-quality.yaml` | -                   |
+| `make ci-unittest` | `pytest`                                                                  | `unittests.yml`           | -                   |
+| `make ci-validate` | builds the app, runs `splunk-appinspect`, creates and validates the tarball (written to `output/`) | `validate.yaml` | `jq`  |
+| `make ci-e2e`      | builds the app, starts Splunk in Docker, runs the Playwright tests        | `playwright.yml`          | Docker, `.env`      |
+| `make ci-all`      | `ci` + `ci-e2e`                                                           | all                       | Docker, `.env`      |
+
+```bash
+make ci-install
+make ci          # fast, no Docker
+make ci-all      # also e2e
+```
+
+`make ci-e2e` stops with a clear message if `.env` is missing. Create it from [.env.example](.env.example); CI
+reads the same values (`SPLUNK_USER`, `SPLUNK_PASSWORD`, `DATASET_URL`, `DATASET_LOG_ACCESS_READ`,
+`DATASET_LOG_ACCESS_WRITE`) from repository secrets. It removes any previous `splunk` container before it starts
+and again when it finishes, whether the tests pass or fail.
+
+On Linux, run `scripts/install-playwright-deps.sh` once before the first e2e run to install the browser libraries.
+
+CI runs on `ubuntu-26.04` and Python 3.13. Results on another OS or Python version can differ, so a failure that
+only shows up in CI is most likely that difference.
+
 # E2E Testing
 
 We are using Playwright - https://playwright.dev/

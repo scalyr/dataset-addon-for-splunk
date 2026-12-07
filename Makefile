@@ -185,6 +185,66 @@ e2e-test-headed:
 e2e-test-ui:
 	npm run playwright:ui
 
+# ---------------------------------------------------------------------------
+# Run the same checks as CI locally (see .github/workflows/).
+#
+#   make ci-install  install all Python dependencies (use a Python 3.13 venv)
+#   make ci          lint + unit tests + package validation   (no Docker needed)
+#   make ci-e2e      Playwright tests against a Splunk container (needs Docker and .env)
+#   make ci-all      everything above
+# ---------------------------------------------------------------------------
+
+.PHONY: ci-install
+ci-install: dev-install-dependencies-pack dev-install-dependencies-lib dev-install-dependencies-for-development
+
+# check-code-quality.yaml
+.PHONY: ci-lint
+ci-lint:
+	pre-commit run -a
+
+# unittests.yml
+.PHONY: ci-unittest
+ci-unittest: test
+
+# validate.yaml; the release goes into output/ so it does not touch the tracked release/ folder.
+# appinspect rejects compiled files, so stale .pyc files from local test runs are dropped first.
+.PHONY: ci-validate
+ci-validate:
+	find $(SOURCE_PACKAGE) -name '*.pyc' -delete
+	version=$$(jq -r '.meta.version' globalConfig.json) && \
+	scripts/pack.sh \
+		--version "$${version}" \
+		--input TA_dataset \
+		--output output \
+		--release output/release
+
+.PHONY: ci
+ci: ci-lint ci-unittest ci-validate
+
+# playwright.yml; needs Docker, and a .env file with SPLUNK_USER, SPLUNK_PASSWORD, DATASET_URL,
+# DATASET_LOG_ACCESS_READ and DATASET_LOG_ACCESS_WRITE (the same values CI reads from secrets).
+# On Linux run scripts/install-playwright-deps.sh once before the first run.
+.PHONY: ci-e2e
+ci-e2e:
+	@test -f .env || { echo "Missing .env - see CONTRIBUTING.md (Running CI checks locally)"; exit 1; }
+	-$(MAKE) docker-splunk-kill
+	-$(MAKE) docker-splunk-remove
+	version=$$(jq -r '.meta.version' globalConfig.json) && \
+	scripts/pack.sh \
+		--version "$${version}-E2ETesting" \
+		--input TA_dataset \
+		--output output \
+		--release output/release
+	$(MAKE) docker-splunk-run-ci
+	$(MAKE) e2e-install
+	$(MAKE) dev-wait-for-splunk
+	status=0; $(MAKE) e2e-test || status=$$?; \
+	$(MAKE) docker-splunk-kill; $(MAKE) docker-splunk-remove; \
+	exit $$status
+
+.PHONY: ci-all
+ci-all: ci ci-e2e
+
 .PHONY: clean
 clean:
 	find $(SOURCE_PACKAGE) -name '.DS_Store' -exec rm -rfv {} \;
