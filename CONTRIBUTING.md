@@ -90,6 +90,12 @@ The Splunk version used by the make targets and the e2e tests is pinned in `dock
 (`make docker-splunk-build` builds it as `dataset-splunk:local`; the `docker-splunk-run*` targets do this
 for you). Dependabot proposes new Splunk versions there - check that the add-on still works before merging.
 
+Splunk 10 and newer refuse to start until the Splunk General Terms are accepted. The make targets pass
+`SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com` (override it on the make command line to change it), so
+running them means you accept [the terms](https://www.splunk.com/en_us/legal/splunk-general-terms.html).
+In CI, `scripts/wait-for-splunk.sh` fails the e2e job as soon as the container exits or is not healthy within
+10 minutes, and prints the container logs.
+
 ## Install Singularity Data Lake Add-On for Splunk to running Docker container
 Assuming application was previously built
 

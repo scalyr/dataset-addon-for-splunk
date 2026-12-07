@@ -4,6 +4,10 @@ OUTPUT_PACKAGE=$$(pwd)/output/TA_dataset
 SOURCE_PACKAGE=$$(pwd)/TA_dataset
 # The Splunk version is pinned in docker/splunk/Dockerfile, so Dependabot can track it.
 SPLUNK_IMAGE=dataset-splunk:local
+# Splunk 10.x refuses to start unless the Splunk General Terms are accepted explicitly
+# (https://www.splunk.com/en_us/legal/splunk-general-terms.html). Accepted by the repository owner;
+# ignored by Splunk 9.x.
+SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
 
 
 # Splunk only publishes linux/amd64 images, hence the explicit platform.
@@ -23,6 +27,7 @@ docker-splunk-run-shared: docker-splunk-build
 	docker run $(FLAGS) \
 		-v "$(OUTPUT_PACKAGE):/opt/splunk/etc/apps/TA_dataset" \
 		-e SPLUNK_START_ARGS=--accept-license \
+		-e SPLUNK_GENERAL_TERMS=$(SPLUNK_GENERAL_TERMS) \
 		-e SPLUNK_PASSWORD=Test0101 \
 		--platform=linux/amd64 \
 		--name $(CONTAINER_NAME) \
@@ -32,6 +37,7 @@ docker-splunk-run-shared: docker-splunk-build
 docker-splunk-run-vanilla: docker-splunk-build
 	docker run -it \
 		-e SPLUNK_START_ARGS=--accept-license \
+		-e SPLUNK_GENERAL_TERMS=$(SPLUNK_GENERAL_TERMS) \
 		-e SPLUNK_PASSWORD=Test0101 \
 		--platform=linux/amd64 \
 		--name $(CONTAINER_NAME) \
