@@ -1,3 +1,5 @@
 [black]
-experimental-string-processing = true
-target-version = ['py37']
+# --experimental-string-processing was removed in black 24; this is its replacement
+preview = true
+enable-unstable-feature = ["string_processing"]
+target-version = ['py313']

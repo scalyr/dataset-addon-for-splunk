@@ -1,5 +1,7 @@
 # See https://pre-commit.com for more information
 # See https://pre-commit.com/hooks.html for more hooks
+default_language_version:
+  python: python3.13
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v4.4.0
@@ -27,7 +29,7 @@ repos:
     - id: trailing-whitespace
 
 - repo: https://github.com/pycqa/isort
-  rev: 5.12.0
+  rev: 9.0.2
   hooks:
     - id: isort
       args: ["--profile", "black", "--filter-files"]
@@ -44,10 +46,10 @@ repos:
       exclude: ^(TA_dataset/lib/dataset_query_api_client|lib_files)/
 
 - repo: https://github.com/psf/black
-  rev: 23.7.0
+  rev: 26.10.1
   hooks:
     - id: black
-      args: ["--verbose", "--config", ".black", "--experimental-string-processing"]
+      args: ["--verbose", "--config", ".black"]
 
 - repo: https://github.com/pre-commit/mirrors-mypy
   rev: v2.4.1

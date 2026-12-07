@@ -68,9 +68,8 @@ def get_conf_manager(session_key, logger):
 
     except Exception as e:
         msg = (
-            "Failed to fetch configuration for realm {}. Check permissions. error={}"
-            .format(realm, e)
-        )
+            "Failed to fetch configuration for realm {}. " "Check permissions. error={}"
+        ).format(realm, e)
         logger.error(msg + " - %s", e, exc_info=True)
         raise Exception(msg) from e
 

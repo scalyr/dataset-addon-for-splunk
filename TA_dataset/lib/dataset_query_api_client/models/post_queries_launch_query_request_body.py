@@ -76,9 +76,9 @@ class PostQueriesLaunchQueryRequestBody:
     end_time: Union[Unset, str] = UNSET
     account_emails: Union[Unset, List[str]] = UNSET
     account_ids: Union[Unset, List[str]] = UNSET
-    query_priority: Union[
-        Unset, PostQueriesLaunchQueryRequestBodyQueryPriority
-    ] = PostQueriesLaunchQueryRequestBodyQueryPriority.LOW
+    query_priority: Union[Unset, PostQueriesLaunchQueryRequestBodyQueryPriority] = (
+        PostQueriesLaunchQueryRequestBodyQueryPriority.LOW
+    )
     log: Union[Unset, "LogAttributes"] = UNSET
     top_facets: Union[Unset, "TopFacetsAttributes"] = UNSET
     facet_values: Union[Unset, "FacetValuesAttributes"] = UNSET

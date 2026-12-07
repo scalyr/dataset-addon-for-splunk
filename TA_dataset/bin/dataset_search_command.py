@@ -136,9 +136,8 @@ def search_error_exit(self, r_json: Union[Dict[str, Any], str]) -> None:
             error_message = str(r_json)
         except Exception as e:
             error_message = (
-                "Request failed, confirm connectivity and check search log. error={}"
-                .format(e)
-            )
+                "Request failed, confirm connectivity " "and check search log. error={}"
+            ).format(e)
     self.error_exit(error="ERROR", message=error_message)
 
 
@@ -443,8 +442,8 @@ class DataSetSearch(GeneratingCommand):
                     #  the new async version, but we can look into replacing this
                     #  with a PLOT query type
                     logger.debug(
-                        "DataSetFunction=makeRequest, destination={}, startTime={}"
-                        .format(ds_url, time.time())
+                        "DataSetFunction=makeRequest, "
+                        "destination={}, startTime={}".format(ds_url, time.time())
                     )
                     ds_payload.update(tenant_related_payload)
                     logger.debug(

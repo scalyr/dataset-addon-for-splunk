@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Tests for the `make ci*` targets that run the CI checks locally."""
+
 import re
 import shutil
 import subprocess

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Tests for .github/dependabot.yml and the Dockerfile it tracks."""
+
 import re
 from pathlib import Path
 

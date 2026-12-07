@@ -320,8 +320,7 @@ else:
 
             return _LiteralGenericAlias(self, parameters)
 
-    Literal = _LiteralForm(
-        doc="""\
+    Literal = _LiteralForm(doc="""\
                            A type that can be used to indicate to type checkers
                            that the corresponding value has a value literally equivalent
                            to the provided parameter. For example:
@@ -333,8 +332,7 @@ else:
 
                            Literal[...] cannot be subclassed. There is no runtime
                            checking verifying that the parameter is actually a value
-                           instead of a type."""
-    )
+                           instead of a type.""")
 
 
 _overload_dummy = typing._overload_dummy
@@ -3401,9 +3399,7 @@ else:
                     "{name} is deprecated and will be disallowed in Python {remove}. "
                     "To create a NamedTuple class with 0 fields "
                     "using the functional syntax, "
-                    "pass an empty list, e.g. "
-                    + example
-                    + "."
+                    "pass an empty list, e.g. " + example + "."
                 )
         elif fields is None:
             if kwargs:
@@ -3418,9 +3414,7 @@ else:
                     "{name} is deprecated and will be disallowed in Python {remove}. "
                     "To create a NamedTuple class with 0 fields "
                     "using the functional syntax, "
-                    "pass an empty list, e.g. "
-                    + example
-                    + "."
+                    "pass an empty list, e.g. " + example + "."
                 )
         elif kwargs:
             raise TypeError(
