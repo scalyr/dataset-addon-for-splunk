@@ -33,7 +33,6 @@ jobs:
     - name: Install Python dependencies
       run: |
         make dev-install-dependencies-pack
-        make dev-install-dependencies-pack-sudo
         make dev-install-dependencies-for-development
 
     - name: Export current snapshot of app
