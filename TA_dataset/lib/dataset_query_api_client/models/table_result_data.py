@@ -86,9 +86,9 @@ class TableResultData:
         if omitted_events is not UNSET:
             field_dict["omittedEvents"] = omitted_events
         if partial_results_due_to_time_limit is not UNSET:
-            field_dict[
-                "partialResultsDueToTimeLimit"
-            ] = partial_results_due_to_time_limit
+            field_dict["partialResultsDueToTimeLimit"] = (
+                partial_results_due_to_time_limit
+            )
         if warnings is not UNSET:
             field_dict["warnings"] = warnings
 

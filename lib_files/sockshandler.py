@@ -8,6 +8,7 @@ author: e<e@tr0ll.in>
 
 This module provides a Handler which you can use with urllib2 to allow it to tunnel your connection through a socks.sockssocket socket, with out monkey patching the original socket... # noqa
 """
+
 from __future__ import print_function
 
 import socket
@@ -64,7 +65,7 @@ class SocksiPyConnection(httplib.HTTPConnection):
         httplib.HTTPConnection.__init__(self, *args, **kwargs)
 
     def connect(self):
-        (proxytype, proxyaddr, proxyport, rdns, username, password) = self.proxyargs
+        proxytype, proxyaddr, proxyport, rdns, username, password = self.proxyargs
         rdns = rdns and proxyaddr not in socks4_no_rdns
         while True:
             try:

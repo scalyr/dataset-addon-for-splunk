@@ -188,8 +188,10 @@ class DATASET_POWERQUERY_INPUT(smi.Script):
                                     time=splunk_dt,
                                 )
                                 logger.debug(
-                                    "writing event with splunk_dt={}, checkpoint={}"
-                                    .format(splunk_dt, checkpoint_time)
+                                    "writing event with "
+                                    "splunk_dt={}, checkpoint={}".format(
+                                        splunk_dt, checkpoint_time
+                                    )
                                 )
                                 ew.write_event(event)
 

@@ -182,8 +182,8 @@ class DATASET_QUERY_INPUT(smi.Script):
                 for count in range(ds_iterations):
                     logger.info("query api {} of {}".format(count + 1, ds_iterations))
                     logger.debug(
-                        "DataSetFunction=sendRequest, destination={}, startTime={}"
-                        .format(ds_url, time.time())
+                        "DataSetFunction=sendRequest, "
+                        "destination={}, startTime={}".format(ds_url, time.time())
                     )
                     r = requests.post(
                         url=ds_url, headers=ds_headers, json=curr_payload, proxies=proxy
@@ -225,8 +225,10 @@ class DATASET_QUERY_INPUT(smi.Script):
                                         time=splunk_dt,
                                     )
                                     logger.debug(
-                                        "writing event with splunk_dt={}, checkpoint={}"
-                                        .format(splunk_dt, checkpoint_time)
+                                        "writing event with "
+                                        "splunk_dt={}, checkpoint={}".format(
+                                            splunk_dt, checkpoint_time
+                                        )
                                     )
                                     ew.write_event(event)
                                 else:

@@ -45,10 +45,10 @@ repos:
       exclude: ^(TA_dataset/lib/dataset_query_api_client|lib_files)/
 
 - repo: https://github.com/psf/black
-  rev: 23.7.0
+  rev: 26.10.1
   hooks:
     - id: black
-      args: ["--verbose", "--config", ".black", "--experimental-string-processing"]
+      args: ["--verbose", "--config", ".black"]
 
 - repo: https://github.com/pre-commit/mirrors-mypy
   rev: v2.4.1

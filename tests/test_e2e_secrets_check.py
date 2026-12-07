@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Tests for the early secrets check of the e2e workflow."""
+
 import os
 import re
 import subprocess

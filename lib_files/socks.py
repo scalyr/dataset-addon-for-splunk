@@ -374,7 +374,7 @@ class socksocket(_BaseSocket):
         """Implements proxy connection for UDP sockets.
 
         Happens during the bind() phase."""
-        (proxy_type, proxy_addr, proxy_port, rdns, username, password) = self.proxy
+        proxy_type, proxy_addr, proxy_port, rdns, username, password = self.proxy
         if not proxy_type or self.type != socket.SOCK_DGRAM:
             return _orig_socket.bind(self, *pos, **kw)
 
@@ -556,7 +556,7 @@ class socksocket(_BaseSocket):
             # No authentication is required if 0x00
             elif chosen_auth[1:2] != b"\x00":
                 # Reaching here is always bad
-                if chosen_auth[1:2] == b"\xFF":
+                if chosen_auth[1:2] == b"\xff":
                     raise SOCKS5AuthError(
                         "All offered SOCKS5 authentication methods were rejected"
                     )
@@ -813,7 +813,7 @@ class socksocket(_BaseSocket):
                 self.proxy_peername = (dest_addr, dest_port)
             return
 
-        (proxy_type, proxy_addr, proxy_port, rdns, username, password) = self.proxy
+        proxy_type, proxy_addr, proxy_port, rdns, username, password = self.proxy
 
         # Do a minimal input check first
         if (
@@ -894,7 +894,7 @@ class socksocket(_BaseSocket):
         """
         Return proxy address to connect to as tuple object
         """
-        (proxy_type, proxy_addr, proxy_port, rdns, username, password) = self.proxy
+        proxy_type, proxy_addr, proxy_port, rdns, username, password = self.proxy
         proxy_port = proxy_port or DEFAULT_PORTS.get(proxy_type)
         if not proxy_port:
             raise GeneralProxyError("Invalid proxy type")
