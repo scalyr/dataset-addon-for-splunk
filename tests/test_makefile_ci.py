@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 """Tests for the `make ci*` targets that run the CI checks locally."""
 import re
 import shutil
@@ -9,7 +10,9 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = ROOT / ".github" / "workflows"
 
-pytestmark = pytest.mark.skipif(shutil.which("make") is None, reason="make not installed")
+pytestmark = pytest.mark.skipif(
+    shutil.which("make") is None, reason="make not installed"
+)
 
 
 def make(*args, cwd=ROOT, makefile=ROOT / "Makefile"):
@@ -81,7 +84,9 @@ def test_ci_validate_does_not_write_to_tracked_release_folder():
 def test_ci_e2e_cleans_up_container_after_tests():
     out = dry_run("ci-e2e")
     # the container is removed again after the tests, and the tests' exit status is kept
-    tests_at = out.index("make e2e-test") if "make e2e-test" in out else out.rindex("e2e-test")
+    tests_at = (
+        out.index("make e2e-test") if "make e2e-test" in out else out.rindex("e2e-test")
+    )
     assert "docker-splunk-kill" in out[tests_at:]
     assert "exit $status" in out[tests_at:] or "exit $$status" in out[tests_at:]
 
@@ -96,7 +101,9 @@ def test_ci_e2e_uses_e2e_testing_version_suffix():
 def workflow_make_targets():
     targets = set()
     for workflow in WORKFLOWS.glob("*.y*ml"):
-        for match in re.finditer(r"^\s*(?:run:\s*)?make\s+([a-z0-9-]+)", workflow.read_text(), re.M):
+        for match in re.finditer(
+            r"^\s*(?:run:\s*)?make\s+([a-z0-9-]+)", workflow.read_text(), re.M
+        ):
             targets.add((workflow.name, match.group(1)))
     return sorted(targets)
 
@@ -104,7 +111,9 @@ def workflow_make_targets():
 @pytest.mark.parametrize("workflow,target", workflow_make_targets())
 def test_every_make_target_used_by_a_workflow_exists(workflow, target):
     result = make("-n", target)
-    assert "No rule to make target" not in result.stderr, f"{workflow} uses missing target {target}"
+    assert (
+        "No rule to make target" not in result.stderr
+    ), f"{workflow} uses missing target {target}"
 
 
 # conformance: local targets mirror the workflows they stand for
@@ -128,4 +137,6 @@ def test_every_ci_target_is_documented():
     ci_targets = re.findall(r"^(ci(?:-[a-z0-9]+)?):", makefile, re.M)
     assert ci_targets, "no ci targets found"
     for target in ci_targets:
-        assert f"`make {target}`" in contributing, f"{target} is not documented in CONTRIBUTING.md"
+        assert (
+            f"`make {target}`" in contributing
+        ), f"{target} is not documented in CONTRIBUTING.md"
