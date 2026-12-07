@@ -1,5 +1,5 @@
 attrs==23.1.0
-h11==0.14.0
+h11==0.16.0
 httpcore==0.17.0
 httpx==0.24.0
 packaging==21.3
