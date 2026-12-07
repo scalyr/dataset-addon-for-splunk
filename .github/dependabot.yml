@@ -1,26 +1,87 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Weekly, grouped updates. Version updates wait a few days after a release (cooldown) so brand-new
+# releases are not picked up immediately. Security updates ignore the cooldown.
+#
+# Not tracked by Dependabot: the Python version (3.13, pinned to what Splunk runs) and the
+# ubuntu-26.04 runner. Update those by hand.
 
 version: 2
 updates:
+  # requirements-dev.txt, requirements-pack.txt
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    labels: ["dependencies"]
+    cooldown:
+      default-days: 3
+    groups:
+      dev-and-pack-tools:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # The packaging tool is tightly coupled to Splunk's UCC build; majors need manual testing.
+      - dependency-name: "splunk-add-on-ucc-framework"
+        update-types: ["version-update:semver-major"]
 
+  # libraries bundled into the add-on (TA_dataset/lib/requirements.txt)
   - package-ecosystem: "pip"
     directory: "/TA_dataset/lib/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    labels: ["dependencies"]
+    cooldown:
+      default-days: 3
+    groups:
+      runtime-libs:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # httpx 0.28 removed the proxies= argument that the generated API client still passes.
+      - dependency-name: "httpx"
+        versions: [">=0.28"]
+      - dependency-name: "splunk-sdk"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "splunktaucclib"
+        update-types: ["version-update:semver-major"]
+
+  # Playwright e2e tests
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies"]
+    cooldown:
+      default-days: 3
+    groups:
+      playwright:
+        patterns: ["playwright*", "@playwright/*"]
+      npm-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+    labels: ["dependencies"]
+    cooldown:
+      default-days: 3
+    groups:
+      actions:
+        patterns: ["*"]
 
-  - package-ecosystem: "npm"
+  # Splunk image for local runs and e2e tests (docker/splunk/Dockerfile)
+  - package-ecosystem: "docker"
+    directory: "/docker/splunk"
+    schedule:
+      interval: "weekly"
+    labels: ["dependencies"]
+
+  # hook versions in .pre-commit-config.yaml
+  - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
+    labels: ["dependencies"]

@@ -86,6 +86,10 @@ Since Splunk does not have [Docker image for Apple Sillicon](https://github.com/
 
 To clean up container run `docker container rm splunk` command
 
+The Splunk version used by the make targets and the e2e tests is pinned in `docker/splunk/Dockerfile`
+(`make docker-splunk-build` builds it as `dataset-splunk:local`; the `docker-splunk-run*` targets do this
+for you). Dependabot proposes new Splunk versions there - check that the add-on still works before merging.
+
 ## Install Singularity Data Lake Add-On for Splunk to running Docker container
 Assuming application was previously built
 
