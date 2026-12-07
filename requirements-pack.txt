@@ -4,3 +4,4 @@ pyyaml
 splunk-add-on-ucc-framework==5.47.0
 splunk-appinspect
 wheel
+zombie-imp
