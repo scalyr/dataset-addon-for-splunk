@@ -1,16 +1,16 @@
 # Contributing (Development) Guide
 
-Since Splunk support Python 3.7 (deprecated as of June 2023), and cant be easily installed we use Python 3.8 to build app.
-In order to use python 3.8 we use Python Virtual environment.
+Splunk 10.x runs this add-on on Python 3.13 (`python.required = 3.13`), so we use Python 3.13 to build and test it.
+We use a Python virtual environment.
 
 ## Prerequisites
 
-You need Python 3.8 for development and package building.
+You need Python 3.13 for development and package building.
 
-### Python 3.8
+### Python 3.13
 
-* Install Python 3.8 `brew install python@3.8`
-* Create venv with Python3.8: `python3.8 -m venv venv`
+* Install Python 3.13 `brew install python@3.13`
+* Create venv with Python 3.13: `python3.13 -m venv venv`
 * Activate it: `source venv/bin/activate`
 * Install dependencies for packing:
   ```bash

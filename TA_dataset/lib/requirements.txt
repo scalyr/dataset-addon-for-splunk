@@ -1,13 +1,15 @@
-# splunk is using 3.7, but it's deprecated
-# we use 3.8 for development
-attrs==23.1.0; python_version <= '3.8'
-h11==0.14.0; python_version <= '3.8'
-httpcore==0.17.0; python_version <= '3.8'
-httpx==0.24.0; python_version <= '3.8'
-requests==2.31.0; python_version <= '3.8'
-sniffio==1.3.0; python_version <= '3.8'
-splunk-sdk==2.1.0; python_version <= '3.8'
-splunktaucclib==6.0.7; python_version <= '3.8'
-typing-extensions==4.12.2; python_version <= '3.8'
-urllib3==1.26.16; python_version <= '3.8'
-packaging==21.3; python_version <= '3.8'
+# Splunk 10.x runs this add-on on Python 3.13 (python.required = 3.13)
+attrs
+h11
+httpcore
+# generated API client passes proxies= to httpx, removed in 0.28 (TODO migrate to proxy=)
+httpx<0.28
+requests
+sniffio
+splunk-sdk
+splunktaucclib
+typing-extensions
+urllib3
+packaging
+# solnlib 8.x pulls in grpc/opentelemetry (native binaries); 7.x does not
+solnlib<8

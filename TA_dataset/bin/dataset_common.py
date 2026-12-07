@@ -316,35 +316,50 @@ def get_tenant_related_payload(ds_acct):
     return {}
 
 
+# Newer splunktaucclib/solnlib versions split a credential bigger than Splunk's
+# ~255 character limit into several storage/passwords entries whose usernames
+# are "<account>``splunk_cred_sep``<n>". Older versions stored a single entry
+# named "<account>".
+CRED_CHUNK_SEPARATOR = "``splunk_cred_sep``"
+# solnlib ends a chunked credential with a marker entry, "SPLUNK" with the
+# separator between every letter. It is not part of the secret.
+CRED_END_MARKER = (
+    CRED_CHUNK_SEPARATOR + CRED_CHUNK_SEPARATOR.join("SPLUNK") + CRED_CHUNK_SEPARATOR
+)
+
+
+def get_account_credentials(self, account):
+    """Return the account's stored credentials as a dict, joining chunks."""
+    realm = "__REST_CREDENTIAL__#{}#configs/conf-{}_account".format(APP_NAME, CONF_NAME)
+    acct_cf = account.casefold()
+    chunks = {}
+    for credential in self.service.storage_passwords:
+        if credential.realm != realm or not credential.username:
+            continue
+        name, sep, index = credential.username.partition(CRED_CHUNK_SEPARATOR)
+        if name.casefold() != acct_cf:
+            continue
+        text = credential.content.get("clear_password") or ""
+        if text == CRED_END_MARKER:
+            continue
+        chunks[int(index) if sep and index.isdigit() else 0] = text
+    if not chunks:
+        return None
+    return json.loads("".join(chunks[i] for i in sorted(chunks)))
+
+
 def get_token(self, account, token_type, logger, config_key=None):
     try:
-        acct_cf = account.casefold()
-        # use Python SDK secrets retrieval
-        for credential in self.service.storage_passwords:
-            if (
-                credential.realm
-                == "__REST_CREDENTIAL__#{}#configs/conf-{}_account".format(
-                    APP_NAME, CONF_NAME
-                )
-                and credential.username
-                and credential.username.casefold().startswith(acct_cf)
-            ):
-                cred = credential.content.get("clear_password")
-                if token_type == "authn":
-                    if config_key in cred:
-                        cred_json = json.loads(cred)
-                        token = cred_json[config_key]
-                if token_type == "read":
-                    if "dataset_log_read_access_key" in cred:
-                        cred_json = json.loads(cred)
-                        token = cred_json["dataset_log_read_access_key"]
-                elif token_type == "write":
-                    if "dataset_log_write_access_key" in cred:
-                        cred_json = json.loads(cred)
-                        token = cred_json["dataset_log_write_access_key"]
-                return token
-            else:
-                logger.debug("the credentials were not retireived")
+        cred_json = get_account_credentials(self, account)
+        if cred_json is None:
+            logger.debug("the credentials were not retireived")
+            return None
+        if token_type == "authn":
+            return cred_json.get(config_key)
+        if token_type == "read":
+            return cred_json.get("dataset_log_read_access_key")
+        if token_type == "write":
+            return cred_json.get("dataset_log_write_access_key")
     except Exception as e:
         logger.error(
             self,
