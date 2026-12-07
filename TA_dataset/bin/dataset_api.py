@@ -28,6 +28,7 @@ from dataset_query_api_client.models import (
 # Payload is passed as is into search_error_exit.
 class APIException(Exception):
     def __init__(self, payload):
+        super().__init__(payload)
         self.payload = payload
 
 

@@ -130,14 +130,20 @@ class DATASET_QUERY_INPUT(smi.Script):
 
             # Fetching the start and endtime from the checkpoint
             checkpoint = checkpointer.KVStoreCheckpointer(
-                    input_name, session_key, APP_NAME
-                )
+                input_name, session_key, APP_NAME
+            )
             get_checkpoint = checkpoint.get(input_name)
             if get_checkpoint is None:
-                logger.info("The checkpoint object is None, so we are retrieving the values from the configuration instead.")
+                logger.info(
+                    "The checkpoint object is None, so we are retrieving the values"
+                    " from the configuration instead."
+                )
                 ds_st = relative_to_epoch(ds_start)
             else:
-                logger.info("The checkpoint object exists, so we are retrieving the values from it.")
+                logger.info(
+                    "The checkpoint object exists, so we are retrieving the values"
+                    " from it."
+                )
                 ds_st = get_checkpoint["start_time"]
             if ds_end:
                 logger.info("The query end time is provided in the configuration.")
@@ -169,7 +175,6 @@ class DATASET_QUERY_INPUT(smi.Script):
                     "Authorization": "Bearer " + acct_dict[ds_acct]["ds_api_key"],
                     "User-Agent": get_user_agent(),
                 }
-
 
                 ds_api_max = query_api_max()
                 ds_iterations = math.ceil(ds_maxcount / ds_api_max)
@@ -207,7 +212,7 @@ class DATASET_QUERY_INPUT(smi.Script):
                                 ds_event, splunk_dt = parse_query(
                                     ds_columns, match_list, sessions
                                 )
-                                
+
                                 checkpoint_time = ds_st
 
                                 if splunk_dt >= checkpoint_time:

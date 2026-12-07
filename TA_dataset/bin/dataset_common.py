@@ -177,7 +177,7 @@ def get_acct_info(self, logger, account=None):
                 raise Exception(msg) from e
         else:
             try:
-                # Split the comma-separated account string into a cleaned list of account names
+                # Split comma-separated account string into cleaned account names
                 entries = [a.strip() for a in account.split(",") if a.strip()]
 
                 try:
@@ -186,15 +186,16 @@ def get_acct_info(self, logger, account=None):
                 except KeyError:
                     raise KeyError(f"Config group '{conf_name}' not found")
 
-                # Build a case-insensitive lookup map of account names to their config objects
+                # Case-insensitive lookup map: account name -> config object
                 conf_by_name_cf = {}
 
                 def _add_conf(name: str, conf):
-                    #  Normalize config name for case-insensitive matching and detect collisions
+                    # Normalize name for case-insensitive matching, detect collisions
                     k = name.casefold()
                     if k in conf_by_name_cf and conf_by_name_cf[k] is not conf:
                         raise ValueError(
-                            f"Ambiguous account name '{name}': multiple configs collide case-insensitively"
+                            f"Ambiguous account name '{name}': multiple configs collide"
+                            " case-insensitively"
                         )
                     conf_by_name_cf[k] = conf
 

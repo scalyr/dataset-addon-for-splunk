@@ -13,3 +13,4 @@ exclude =
     venv/
     output
     TA_dataset/lib/dataset_query_api_client
+    lib_files

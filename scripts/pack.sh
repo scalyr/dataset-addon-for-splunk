@@ -56,17 +56,20 @@ if [ -z "${version}" ]; then
 fi;
 
 echo "Validate package - ${input}" && \
-slim validate "${input}" && \
 splunk-appinspect inspect "${input}" --included-tags splunk_appinspect && \
 echo "Generate package - ${version}" && \
-ucc-gen --source "${input}" --ta-version "${version}" && \
+ucc-gen build --source "${input}" --ta-version "${version}" --pip-version 23.2.1 && \
 jq '.' globalConfig.json > globalConfig.new.json && \
 mv globalConfig.new.json globalConfig.json && \
 echo "Updating typing_extensions.py, socks.py and sockshandler.py in lib of output"
 cp -f "lib_files/cus_typing_extensions.py" "$output/TA_dataset/lib/typing_extensions.py" && \
 cp -f "lib_files/socks.py" "$output/TA_dataset/lib/socks.py" && \
 cp -f "lib_files/sockshandler.py" "$output/TA_dataset/lib/sockshandler.py" && \
+echo "Removing compiled python files (appinspect rejects them)" && \
+find "${output}/${input}" -name "*.pyc" -delete && \
+find "${output}/${input}" -name "__pycache__" -type d -empty -delete && \
 echo "Construct tarball" && \
-slim package "${output}/${input}" -o "${release}" && \
+mkdir -p "${release}" && \
+ucc-gen package --path "${output}/${input}" -o "${release}" && \
 echo "Validate released tarball" && \
-slim validate "${release}/${input}-${version}.tar.gz"
+splunk-appinspect inspect "${release}/${input}-${version}.tar.gz" --included-tags splunk_appinspect

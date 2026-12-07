@@ -10,7 +10,7 @@ The Singularity Data Lake Add-On for Splunk provides integration with [Singulari
 ## Installation
 The add-on can be installed manually via the .tgz file in the [release directory](/release). Reference Splunk documentation for [installing add-ons](https://docs.splunk.com/Documentation/AddOns/released/Overview/Installingadd-ons). For Splunk Cloud customers, reference Splunk documentation for private app installation on [Classic Experience](https://docs.splunk.com/Documentation/SplunkCloud/latest/Admin/PrivateApps#Install_private_apps_on_Splunk_Cloud_Platform) or [Victoria Experience](https://docs.splunk.com/Documentation/SplunkCloud/latest/Admin/PrivateApps#Install_a_private_app_on_Classic_Experience).
 
-For those looking to customize, the package subdirectory contains all artifacts. To compile, reference Splunk's [UCC Framework instructions](https://splunk.github.io/addonfactory-ucc-generator/how_to_use/) to use `ucc-gen` and `slim package`.
+For those looking to customize, the package subdirectory contains all artifacts. To compile, reference Splunk's [UCC Framework instructions](https://splunk.github.io/addonfactory-ucc-generator/how_to_use/) to use `ucc-gen build` and `ucc-gen package`.
 
 ## Splunk Permission Requirements
 The add-on uses Splunk encrypted secrets storage, so admins require `admin_all_objects` to create secret storage objects and users require `list_storage_passwords` capability to retrieve secrets.

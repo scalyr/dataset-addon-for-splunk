@@ -34,7 +34,7 @@ repos:
       args: ["--profile", "black", "--filter-files"]
 
 - repo: https://github.com/pycqa/flake8
-  rev: 6.0.0
+  rev: 7.5.0
   hooks:
     - id: flake8
       additional_dependencies:
@@ -42,7 +42,7 @@ repos:
         - flake8-comprehensions
         - flake8-simplify
       # keep in sync with .flake8
-      exclude: TA_dataset/lib/dataset_query_api_client
+      exclude: ^(TA_dataset/lib/dataset_query_api_client|lib_files)/
 
 - repo: https://github.com/psf/black
   rev: 23.7.0
@@ -51,7 +51,7 @@ repos:
       args: ["--verbose", "--config", ".black", "--experimental-string-processing"]
 
 - repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v1.4.1
+  rev: v2.4.1
   hooks:
     - id: mypy
       additional_dependencies:

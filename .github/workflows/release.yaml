@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout code
@@ -18,7 +18,7 @@ jobs:
       - name: Setup python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.8'
+          python-version: '3.13'
           cache: 'pip'
 
       - name: Install tools
@@ -28,7 +28,6 @@ jobs:
       - name: Install dependencies
         run: |
           make dev-install-dependencies-pack
-          make dev-install-dependencies-pack-sudo
           make dev-install-dependencies-for-development
 
       - name: Export current snapshot of app
