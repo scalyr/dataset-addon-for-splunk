@@ -680,10 +680,7 @@
                   "maxLength": 8192,
                   "errorMsg": "Max length of text input is 8192"
                 }
-              ],
-              "options": {
-                "placeholder": "24h"
-              }
+              ]
             }
           ]
         }
