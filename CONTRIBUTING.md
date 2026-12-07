@@ -9,7 +9,7 @@ You need Python 3.13 for development and package building.
 
 ### Python 3.13
 
-* Install Python 3.8 `brew install python@3.13`
+* Install Python 3.13 `brew install python@3.13`
 * Create venv with Python 3.13: `python3.13 -m venv venv`
 * Activate it: `source venv/bin/activate`
 * Install dependencies for packing:
