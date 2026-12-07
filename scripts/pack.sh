@@ -26,7 +26,7 @@ do
       shift 2
       ;;
     -h | --help)
-      "This is a pack script"
+      echo "Usage: pack.sh --input <dir> --version <version> --output <dir> --release <dir>"
       exit 2
       ;;
     --)
@@ -61,7 +61,7 @@ echo "Generate package - ${version}" && \
 ucc-gen build --source "${input}" --ta-version "${version}" --pip-version 23.2.1 && \
 jq '.' globalConfig.json > globalConfig.new.json && \
 mv globalConfig.new.json globalConfig.json && \
-echo "Updating typing_extensions.py, socks.py and sockshandler.py in lib of output"
+echo "Updating typing_extensions.py, socks.py and sockshandler.py in lib of output" && \
 cp -f "lib_files/cus_typing_extensions.py" "$output/TA_dataset/lib/typing_extensions.py" && \
 cp -f "lib_files/socks.py" "$output/TA_dataset/lib/socks.py" && \
 cp -f "lib_files/sockshandler.py" "$output/TA_dataset/lib/sockshandler.py" && \
