@@ -21,13 +21,11 @@ jobs:
       - name: Setup python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.15'
+          python-version: '3.13'
           cache: "pip"
 
       - name: Install dependencies
         run: |
-          # lxml has no Python 3.15 wheel yet and builds from source
-          sudo apt-get install -y libxml2-dev libxslt1-dev
           make dev-install-dependencies-pack
           make dev-install-dependencies-pack-sudo
           make dev-install-dependencies-for-development
