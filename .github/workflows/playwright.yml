@@ -22,7 +22,7 @@ jobs:
     # fow now, skip it
     # if: false
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     # fail in seconds, not after the build and the Splunk start, when secrets are missing
     - name: Check e2e secrets are available
@@ -36,7 +36,7 @@ jobs:
 
     # install python stuff
     - name: Setup python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.13'
         cache: 'pip'
@@ -63,7 +63,7 @@ jobs:
         make docker-splunk-run-ci
 
     # install node stuff
-    - uses: actions/setup-node@v6
+    - uses: actions/setup-node@v7
       with:
         node-version: 20
         cache: 'npm'
@@ -96,7 +96,7 @@ jobs:
         make docker-splunk-tail-logs-count COUNT=1000 > splunk-logs.log
 
     - name: Store playwright-report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: playwright-report
@@ -104,7 +104,7 @@ jobs:
         retention-days: 30
 
     - name: Store playwright-screenshots
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: playwright-screenshots
@@ -112,7 +112,7 @@ jobs:
         retention-days: 30
 
     - name: Store splunk-logs
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       if: always()
       with:
         name: splunk-logs.log

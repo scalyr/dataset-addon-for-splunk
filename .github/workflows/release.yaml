@@ -13,10 +13,10 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.13'
           cache: 'pip'
@@ -71,7 +71,7 @@ jobs:
           pre-commit run --files globalConfig.json TA_dataset/app.manifest TA_dataset/default/app.conf README.md
 
       - name: Commit version changes
-        uses: test-room-7/action-update-file@v1
+        uses: test-room-7/action-update-file@v2
         id: commit_step
         with:
           file-path: |
@@ -83,7 +83,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push tag
-        uses: mathieudutour/github-tag-action@v6.2
+        uses: mathieudutour/github-tag-action@v7
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           custom_tag: ${{ env.SDLAPP_VERSION_RELEASE }}
