@@ -1,5 +1,5 @@
-crudini==0.9.4
+crudini==0.9.6
 pyyaml>=6.0.2
-splunk-add-on-ucc-framework==5.47.0
+splunk-add-on-ucc-framework==5.52.0
 splunk-appinspect==3.9.1
 wheel
