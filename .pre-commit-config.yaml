@@ -46,7 +46,7 @@ repos:
       exclude: ^(TA_dataset/lib/dataset_query_api_client|lib_files)/
 
 - repo: https://github.com/psf/black
-  rev: 26.10.1
+  rev: 26.12.0
   hooks:
     - id: black
       args: ["--verbose", "--config", ".black"]
